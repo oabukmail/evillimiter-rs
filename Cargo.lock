@@ -245,7 +245,7 @@ checksum = "95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
 
 [[package]]
 name = "evillimiter-rs"
-version = "3.1.0"
+version = "1.0.0"
 dependencies = [
  "base64",
  "clap",

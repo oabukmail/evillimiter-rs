@@ -14,6 +14,6 @@ pub const BIN_SYSCTL: &str = "sysctl";
 /// sysctl key controlling IPv4 forwarding.
 pub const IP_FORWARD_LOC: &str = "net.ipv4.ip_forward";
 
-pub const VERSION: &str = "3.1.0";
+pub const VERSION: &str = "1.0.0";
 pub const DESCRIPTION: &str =
     "Monitors, analyzes and limits the bandwidth of devices on the local network (Rust port).";

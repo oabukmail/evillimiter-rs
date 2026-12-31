@@ -1,6 +1,6 @@
 [package]
 name = "evillimiter-rs"
-version = "3.1.0"
+version = "1.0.0"
 edition = "2021"
 description = "Monitors, analyzes and limits the bandwidth of devices on the local network (Rust port of evillimiter-ng)."
 license = "GPL-2.0-only"
