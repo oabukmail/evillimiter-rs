@@ -461,10 +461,10 @@ impl CoreLimiter {
     }
 
     pub fn parse_scan_intensity(&self, value: &str) -> ScanIntensity {
-        if let Ok(v) = value.parse::<u8>() {
-            if (1..=3).contains(&v) {
-                return ScanIntensity::from_value(v);
-            }
+        if let Ok(v) = value.parse::<u8>()
+            && (1..=3).contains(&v)
+        {
+            return ScanIntensity::from_value(v);
         }
         ScanIntensity::Normal
     }

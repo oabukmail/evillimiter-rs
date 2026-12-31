@@ -152,13 +152,13 @@ impl MainMenu {
         let range = flag_value(args, "-r", "--range");
         let intensity = flag_value(args, "-i", "--intensity");
         let hosts = self.core.scan(range.as_deref(), intensity.as_deref(), false);
-        if let Some(hosts) = hosts {
-            if !hosts.is_empty() {
-                io::ok(format!(
-                    "{} hosts discovered.",
-                    io::lightyellow(hosts.len().to_string())
-                ));
-            }
+        if let Some(hosts) = hosts
+            && !hosts.is_empty()
+        {
+            io::ok(format!(
+                "{} hosts discovered.",
+                io::lightyellow(hosts.len().to_string())
+            ));
         }
         io::newline();
     }
@@ -333,13 +333,13 @@ impl MainMenu {
                 print!("\r\nPress q or Ctrl-C to stop.\r\n");
                 std::io::stdout().flush()?;
 
-                if event::poll(interval)? {
-                    if let Event::Key(key) = event::read()? {
-                        let ctrl_c = key.code == KeyCode::Char('c')
-                            && key.modifiers.contains(KeyModifiers::CONTROL);
-                        if ctrl_c || key.code == KeyCode::Char('q') || key.code == KeyCode::Esc {
-                            break;
-                        }
+                if event::poll(interval)?
+                    && let Event::Key(key) = event::read()?
+                {
+                    let ctrl_c = key.code == KeyCode::Char('c')
+                        && key.modifiers.contains(KeyModifiers::CONTROL);
+                    if ctrl_c || key.code == KeyCode::Char('q') || key.code == KeyCode::Esc {
+                        break;
                     }
                 }
             }

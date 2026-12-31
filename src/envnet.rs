@@ -102,12 +102,12 @@ pub fn get_default_gateway() -> Result<String> {
             continue;
         }
         // Default route: destination 00000000, flags with RTF_GATEWAY (0x2).
-        if fields[1] == "00000000" {
-            if let Ok(gw) = u32::from_str_radix(fields[2], 16) {
-                // The value is little-endian in /proc/net/route.
-                let ip = Ipv4Addr::from(gw.to_le_bytes());
-                return Ok(ip.to_string());
-            }
+        // The gateway value is little-endian in /proc/net/route.
+        if fields[1] == "00000000"
+            && let Ok(gw) = u32::from_str_radix(fields[2], 16)
+        {
+            let ip = Ipv4Addr::from(gw.to_le_bytes());
+            return Ok(ip.to_string());
         }
     }
     Err(Error::Envnet("The default gateway could not be resolved.".into()))
@@ -155,10 +155,10 @@ pub fn get_mac_by_ip(interface: &str, address: &str) -> Result<String> {
         }
         match rx.next() {
             Ok(frame) => {
-                if let Some((ip, mac)) = arp::parse_arp_reply(frame) {
-                    if ip == target {
-                        return Ok(format_mac(mac));
-                    }
+                if let Some((ip, mac)) = arp::parse_arp_reply(frame)
+                    && ip == target
+                {
+                    return Ok(format_mac(mac));
                 }
             }
             Err(_) => continue,

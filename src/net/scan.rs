@@ -162,10 +162,10 @@ impl HostScanner {
         while Instant::now() < deadline {
             match rx.next() {
                 Ok(frame) => {
-                    if let Some((ip, mac)) = arp::parse_arp_reply(frame) {
-                        if targets.contains(&ip) {
-                            result.insert(ip, mac);
-                        }
+                    if let Some((ip, mac)) = arp::parse_arp_reply(frame)
+                        && targets.contains(&ip)
+                    {
+                        result.insert(ip, mac);
                     }
                 }
                 Err(_) => continue, // read timeout; keep waiting until deadline

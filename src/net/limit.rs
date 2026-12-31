@@ -209,7 +209,7 @@ impl Limiter {
             .flat_map(|e| [e.ids.upload_id, e.ids.download_id])
             .collect();
 
-        let gen = |exclude: Option<u32>| -> u32 {
+        let gen_id = |exclude: Option<u32>| -> u32 {
             let mut id = 1u32;
             loop {
                 if Some(id) != exclude && !used.contains(&id) {
@@ -218,8 +218,8 @@ impl Limiter {
                 id += 1;
             }
         };
-        let id1 = gen(None);
-        let id2 = gen(Some(id1));
+        let id1 = gen_id(None);
+        let id2 = gen_id(Some(id1));
         HostLimitIds { upload_id: id1, download_id: id2 }
     }
 
