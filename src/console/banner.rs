@@ -15,7 +15,7 @@ pub fn main_banner() -> String {
  ╚══════╝  ╚═══╝  ╚═╝╚══════╝ ╚══════╝ ╚═╝╚═╝     ╚═╝╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝        ╚═╝  ╚═╝╚══════╝"#;
 
     format!(
-        "{}\n                        by KevinCrrl   ~   Rust Edition\n                                    v{VERSION}\n",
+        "{}\n                        by Osama Abukmail   ~   Rust Edition\n                                    v{VERSION}\n",
         art.bright_red().bold()
     )
 }
